@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مؤتمت أوامر الذكاء الاصطناعي لرواد الأعمال</title>
+    <style>
+        :root {
+            --bg-color: #f4f7f6;
+            --container-bg: #ffffff;
+            --text-color: #2c3e50;
+            --primary-color: #007bff;
+            --accent-color: #28a745;
+            --card-bg: #f8f9fa;
+            --border-color: #e9ecef;
+        }
+
+        [data-theme="dark"] {
+            --bg-color: #121212;
+            --container-bg: #1e1e1e;
+            --text-color: #e0e0e0;
+            --primary-color: #375a7f;
+            --accent-color: #00bc8c;
+            --card-bg: #2b2b2b;
+            --border-color: #444444;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: var(--container-bg);
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .header-controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        select, .theme-btn {
+            padding: 10px 15px;
+            border-radius: 6px;
+            border: 1px solid var(--border-color);
+            background: var(--container-bg);
+            color: var(--text-color);
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        h1 {
+            text-align: center;
+            margin-top: 0;
+            color: var(--primary-color);
+        }
+
+        .subtitle {
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 16px;
+            opacity: 0.8;
+        }
+
+        .input-group {
+            margin-bottom: 25px;
+            background: var(--card-bg);
+            padding: 20px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+        }
+
+        label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            background: var(--container-bg);
+            color: var(--text-color);
+            box-sizing: border-box;
+            font-size: 15px;
+        }
+
+        .prompt-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .prompt-category {
+            display: inline-block;
+            padding: 4px 8px;
+            background: var(--primary-color);
+            color: white;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .prompt-text {
+            font-style: italic;
+            margin-bottom: 15px;
+            line-height: 1.6;
+        }
+
+        .copy-btn {
+            background: var(--accent-color);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+            width: 100%;
+            transition: background 0.2s;
+        }
+
+        .copy-btn:hover {
+            opacity: 0.9;
+        }
+
+        /* لضبط الاتجاهات بناءً على اللغة */
+        [dir="ltr"] {
+            text-align: left;
+        }
+        [dir="rtl"] {
+            text-align: right;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header-controls">
+        <button class="theme-btn" id="themeToggle">☀️ الوضع الفاتح</button>
+        <select id="langSelect">
+            <option value="ar">العربية</option>
+            <option value="en">English</option>
+            <option value="fr">Français</option>
+            <option value="es">Español</option>
+            <option value="de">Deutsch</option>
+            <option value="zh">中文</option>
+            <option value="id">Bahasa Indonesia</option>
+            <option value="hi">हिन्दी</option>
+            <option value="ru">Русский</option>
+        </select>
+    </div>
+
+    <h1 id="mainTitle">مؤتمت أوامر الذكاء الاصطناعي لرواد الأعمال</h1>
+    <p class="subtitle" id="subTitle">أدخل اسم مشروعك أدناه، ثم انسخ الأمر السري المخصص وضعه في متصفح الذكاء الاصطناعي فوراً!</p>
+
+    <div class="input-group">
+        <label id="inputLabel" for="bizName">اسم مشروعك أو نوع منتجك:</label>
+        <input type="text" id="bizName" value="متجر عطور فاخرة" oninput="updatePrompts()">
+    </div>
+
+    <div id="promptsContainer"></div>
+</div>
+
+<script>
+    const translations = {
+        ar: {
+            title: "مؤتمت أوامر الذكاء الاصطناعي لرواد الأعمال",
+            subtitle: "أدخل اسم مشروعك أدناه، ثم انسخ الأمر المخصص وضعه في الذكاء الاصطناعي فوراً!",
+            label: "اسم مشروعك أو نوع منتجك:",
+            copy: "نسخ الأمر المخصص بنقرة واحدة",
+            copied: "تم النسخ بنجاح! 🚀",
+            light: "☀️ الوضع الفاتح",
+            dark: "🌙 الوضع الداكن",
+            cats: ["تسويق ومبيعات", "كتابة محتوى", "تطوير أعمال", "خدمة عملاء"],
+            p1: "بصفتك خبير تسويق رقمي محترف، اكتب لي خطة تسويقية مبتكرة لمدة 30 يوماً على منصات التواصل الاجتماعي لزيادة مبيعات مشروع: [NAME]. ركز على الأفكار التفاعلية والجاذبة.",
+            p2: "اكتب لي نص إعلان تسويقي قصير ومقنع جداً لمنتج من منتجات [NAME]، مستخدماً صيغة AIDA (انتباه، اهتمام، رغبة، اتخاذ إجراء) لزيادة التحويلات والمبيعات.",
+            p3: "قم بتحليل المنافسين المحتملين لمشروع [NAME]، واقترح لي 5 ميزات تنافسية فريدة (USP) يمكنني إبرازها في السوق لأتميز عنهم.",
+            p4: "صغ لي 3 ردود دبلومسية واحترافية للرد على العميل الذي يشتكي من 'ارتفاع السعر' في مشروع [NAME]، مع توضيح القيمة المضافة لدفعه للشراء برضا."
+        },
+        en: {
+            title: "AI Prompt Automation Toolkit for Entrepreneurs",
+            subtitle: "Enter your business name below, then copy the custom secret prompt directly into your AI!",
+            label: "Your Business Name or Product Type:",
+            copy: "Copy Custom Prompt with 1-Click",
+            copied: "Copied Successfully! 🚀",
+            light: "☀️ Light Mode",
+            dark: "🌙 Dark Mode",
+            cats: ["Marketing & Sales", "Content Writing", "Business Development", "Customer Service"],
+            p1: "Act as an expert digital marketer. Write a creative 30-day social media marketing plan for [NAME] to increase sales. Focus on highly engaging and interactive ideas.",
+            p2: "Write a short, highly persuasive ad copy for [NAME] using the AIDA framework (Attention, Interest, Desire, Action) to drive maximum conversions.",
+            p3: "Analyze potential competitors for [NAME] and suggest 5 unique selling propositions (USPs) that will make my brand stand out in the current market.",
+            p4: "Draft 3 diplomatic and professional customer service templates to handle customers objecting to pricing at [NAME], emphasizing the value delivered."
+        },
+        fr: {
+            title: "Boîte à Outils d'Automatisations d'Invites IA",
+            subtitle: "Entrez le nom de votre entreprise, puis copiez l'invite personnalisée directement dans votre IA !",
+            label: "Nom de l'entreprise ou type de produit :",
+            copy: "Copier l'invite personnalisée",
+            copied: "Copié avec succès ! 🚀",
+            light: "☀️ Mode Clair",
+            dark: "🌙 Mode Sombre",
+            cats: ["Marketing", "Rédaction de contenu", "Développement", "Service Client"],
+            p1: "Agissez en tant qu'expert en marketing digital. Rédigez un plan de marketing de 30 jours pour [NAME].",
+            p2: "Écrivez un texte publicitaire court et persuasif pour [NAME] utilisant la méthode AIDA.",
+            p3: "Analysez les concurrents de [NAME] et proposez 5 propositions de valeur uniques (USP).",
+            p4: "Rédigez 3 réponses professionnelles pour les clients qui négocient les prix chez [NAME]."
+        },
+        es: {
+            title: "Automatización de Prompts de IA para Emprendedores",
+            subtitle: "¡Ingrese el nombre de su negocio y copie el prompt personalizado directamente en su IA!",
+            label: "Nombre de su Empresa o Tipo de Producto:",
+            copy: "Copiar Prompt Personalizado",
+            copied: "¡Copiado con éxito! 🚀",
+            light: "☀️ Modo Claro",
+            dark: "🌙 Modo Oscuro",
+            cats: ["Marketing", "Redacción", "Desarrollo", "Servicio al Cliente"],
+            p1: "Actúa como un experto en marketing digital. Escribe un plan de marketing de 30 días para [NAME].",
+            p2: "Escribe un texto publicitario persuasivo para [NAME] utilizando el marco AIDA.",
+            p3: "Analiza los competidores de [NAME] y sugiere 5 propuestas únicas de venta (USP).",
+            p4: "Redacta 3 respuestas profesionales para clientes que objetan el precio en [NAME]."
+        },
+        de: {
+            title: "AI Prompt Automatisierung für Unternehmer",
+            subtitle: "Geben Sie Ihren Firmennamen ein und kopieren Sie den Prompt direkt in Ihre KI!",
+            label: "Firmenname oder Produkttyp:",
+            copy: "Prompt kopieren",
+            copied: "Erfolgreich kopiert! 🚀",
+            light: "☀️ Hellen Modus",
+            dark: "🌙 Dunklen Modus",
+            cats: ["Marketing", "Content Erstellung", "Geschäftsentwicklung", "Kundenservice"],
+            p1: "Agieren Sie als digitaler Marketingexperte. Erstellen Sie einen 30-Tage-Plan für [NAME].",
+            p2: "Schreiben Sie einen kurzen Werbetext für [NAME] nach der AIDA-Formel.",
+            p3: "Analysieren Sie Konkurrenten für [NAME] und nennen Sie 5 Alleinstellungsmerkmale (USPs).",
+            p4: "Entwerfen Sie 3 Antworten für Kunden, die sich über die Preise bei [NAME] beschweren."
+        },
+        zh: {
+            title: "创业者人工智能提示词自动化工具箱",
+            subtitle: "在下方输入您的项目名称，一键复制专属提示词至AI中！",
+            label: "您的公司或产品名称：",
+            copy: "一键复制专属提示词",
+            copied: "复制成功！🚀",
+            light: "☀️ 浅色模式",
+            dark: "🌙 深色模式",
+            cats: ["营销与销售", "内容写作", "商业发展", "客户服务"],
+            p1: "扮演专业数字营销专家。为 [NAME] 制定一份为期30天的社交媒体营销计划以增加销量。",
+            p2: "使用AIDA模型为 [NAME] 撰写一篇简短且极具说服力的广告文案。",
+            p3: "分析 [NAME] 的潜在竞争对手，并提出5个独特的竞争优势（USP）。",
+            p4: "撰写3个外交且专业的客服话术，用于应对客户对 [NAME] 价格过高的质疑。"
+        },
+        id: {
+            title: "Perangkat Otomatisasi Prompt AI untuk Pengusaha",
+            subtitle: "Masukkan nama bisnis Anda di bawah, lalu salin prompt khusus langsung ke AI Anda!",
+            label: "Nama Bisnis atau Jenis Produk:",
+            copy: "Salin Prompt Kustom",
+            copied: "Berhasil Disalin! 🚀",
+            light: "☀️ Mode Terang",
+            dark: "🌙 Mode Gelap",
+            cats: ["Pemasaran", "Penulisan Konten", "Pengembangan Bisnis", "Layanan Pelanggan"],
+            p1: "Bertindak sebagai pakar pemasaran digital. Buat rencana pemasaran 30 hari untuk [NAME].",
+            p2: "Tulis salinan iklan persuasif untuk [NAME] menggunakan kerangka kerja AIDA.",
+            p3: "Analisis pesaing potensial untuk [NAME] dan berikan 5 keunggulan unik (USP).",
+            p4: "Buat 3 template layanan pelanggan untuk menangani keberatan harga di [NAME]."
+        },
+        hi: {
+            title: "उद्यमियों के लिए एआई प्रॉम्प्ट ऑटोमेशन टूलकिट",
+            subtitle: "नीचे अपने व्यवसाय का नाम दर्ज करें, फिर कस्टम प्रॉम्प्ट को सीधे एआई में कॉपी करें!",
+            label: "आपके व्यवसाय या उत्पाद का नाम:",
+            copy: "कस्टम प्रॉम्प्ट कॉपी करें",
+            copied: "सफलतापूर्वक कॉपी किया गया! 🚀",
+            light: "☀️ लाइट मोड",
+            dark: "🌙 डार्क मोड",
+            cats: ["मार्केटिंग", "सामग्री लेखन", "व्यापार विकास", "ग्राहक सेवा"],
+            p1: "एक डिजिटल मार्केटिंग विशेषज्ञ के रूप में कार्य करें। [NAME] के लिए 30 दिनों की मार्केटिंग योजना लिखें।",
+            p2: "AIDA फ्रेमवर्क का उपयोग करके [NAME] के लिए एक संक्षिप्त और प्रेरक विज्ञापन प्रति लिखें।",
+            p3: "[NAME] के प्रतिस्पर्धियों का विश्लेषण करें और 5 विशिष्ट विक्रय प्रस्ताव (USPs) सुझाएं।",
+            p4: "[NAME] पर मूल्य निर्धारण का विरोध करने वाले ग्राहकों को संभालने के लिए 3 पेशेवर उत्तर लिखें।"
+        },
+        ru: {
+            title: "Автоматизация Промптов ИИ для Предпринимателей",
+            subtitle: "Введите название вашего бизнеса ниже и скопируйте промпт прямо в ИИ!",
+            label: "Название вашей компании или продукта:",
+            copy: "Скопировать промпт",
+            copied: "Успешно скопировано! 🚀",
+            light: "☀️ Светлый режим",
+            dark: "🌙 Темный режим",
+            cats: ["Маркетинг", "Копирайтинг", "Развитие бизнеса", "Клиентский сервис"],
+            p1: "Действуйте как эксперт по маркетингу. Напишите 30-дневный контент-план для [NAME].",
+            p2: "Напишите короткий продающий текст для [NAME], используя формулу AIDA.",
+            p3: "Проанализируйте конкурентов для [NAME] и предложите 5 уникальных торговых предложений (USP).",
+            p4: "Напишите 3 профессиональных ответа для клиентов, которые говорят, что у [NAME] 'дорого'."
+        }
+    };
+
+    let currentLang = 'ar';
+
+    function updatePrompts() {
+        const bizName = document.getElementById('bizName').value || '...';
+        const langData = translations[currentLang];
+        const container = document.getElementById('promptsContainer');
+        container.innerHTML = '';
+
+        const prompts = [langData.p1, langData.p2, langData.p3, langData.p4];
+
+        prompts.forEach((promptTemplate, index) => {
+            const finalPrompt = promptTemplate.replace(/\[NAME\]/g, bizName);
+            
+            const card = document.createElement('div');
+            card.className = 'prompt-card';
+            
+            card.innerHTML = `
+                <div class="prompt-category">${langData.cats[index]}</div>
+                <div class="prompt-text" id="promptText${index}">${finalPrompt}</div>
+                <button class="copy-btn" onclick="copyToClipboard('${index}', this)">${langData.copy}</button>
+            `;
+            container.appendChild(card);
+        });
+    }
+
+    function copyToClipboard(id, btn) {
+        const text = document.getElementById(`promptText${id}`).innerText;
+        navigator.clipboard.writeText(text).then(() => {
+            const originalText = btn.innerText;
+            btn.innerText = translations[currentLang].copied;
+            btn.style.background = "#20c997";
+            setTimeout(() => {
+                btn.innerText = originalText;
+                btn.style.background = "var(--accent-color)";
+            }, 2000);
+        });
+    }
+
+    // تغيير اللغة
+    document.getElementById('langSelect').addEventListener('change', (e) => {
+        currentLang = e.target.value;
+        const langData = translations[currentLang];
+        
+        // ضبط الاتجاهات والترجمة
+        document.documentElement.lang = currentLang;
+        document.documentElement.dir = (currentLang === 'ar') ? 'rtl' : 'ltr';
+        
+        document.getElementById('mainTitle').innerText = langData.title;
+        document.getElementById('subTitle').innerText = langData.subtitle;
+        document.getElementById('inputLabel').innerText = langData.label;
+        
+        const isDark = document.body.getAttribute('data-theme') === 'dark';
+        document.getElementById('themeToggle').innerText = isDark ? langData.light : langData.dark;
+
+        updatePrompts();
+    });
+
+    // تبديل الثيم
+    document.getElementById('themeToggle').addEventListener('click', () => {
+        const body = document.body;
+        const currentTheme = body.getAttribute('data-theme');
+        const langData = translations[currentLang];
+        
+        if (currentTheme === 'dark') {
+            body.removeAttribute('data-theme');
+            document.getElementById('themeToggle').innerText = langData.dark;
+        } else {
+            body.setAttribute('data-theme', 'dark');
+            document.getElementById('themeToggle').innerText = langData.light;
+        }
+    });
+
+    // التشغيل المبدئي
+    updatePrompts();
+</script>
+
+</body>
+</html>
